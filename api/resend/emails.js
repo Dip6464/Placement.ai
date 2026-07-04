@@ -1,29 +1,30 @@
-export async function sendReportEmail(userEmail, title, reportContent) {
-  const response = await fetch("/api/resend/emails", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: "PlacementAI <onboarding@resend.dev>",
-      to: userEmail,
-      subject: title,
-      html: `
-        <div style="font-family:Arial;padding:30px">
-          <h1>${title}</h1>
-          <pre style="white-space:pre-wrap;font-size:16px;line-height:1.6;">
-${reportContent}
-          </pre>
-        </div>
-      `,
-    }),
-  });
+import { Resend } from "resend";
 
-  const data = await response.json();
+const resend = new Resend(process.env.RESEND_API_KEY);
 
-  if (!response.ok) {
-    throw new Error(data.message || data.error || "Email failed");
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({
+      error: "Method Not Allowed",
+    });
   }
 
-  return data;
+  try {
+    const { from, to, subject, html } = req.body;
+
+    const data = await resend.emails.send({
+      from,
+      to,
+      subject,
+      html,
+    });
+
+    return res.status(200).json(data);
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      error: error.message,
+    });
+  }
 }
