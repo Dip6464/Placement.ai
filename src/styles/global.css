@@ -1,0 +1,727 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  color: white;
+  font-family: Inter, Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, #1d4ed8 0%, transparent 35%),
+    radial-gradient(circle at bottom right, #06b6d4 0%, transparent 30%),
+    linear-gradient(135deg, #020617, #0f172a, #082f49);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* BUTTONS */
+button {
+  border: none;
+  padding: 15px 28px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  padding: 20px 40px;
+  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar h1 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* MAIN CONTAINER */
+.container {
+  width: 92%;
+  margin: auto;
+  padding: 30px 0;
+  min-height: calc(100vh - 80px);
+}
+
+/* ================= LOGIN PAGE ================= */
+.login-page {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 60px;
+  min-height: calc(100vh - 100px);
+  align-items: center;
+}
+
+.login-left h1 {
+  font-size: 32px;
+  color: #22d3ee;
+  margin-bottom: 20px;
+}
+
+.login-left h2 {
+  font-size: 78px;
+  line-height: 1.05;
+  margin-bottom: 30px;
+}
+
+.login-left p {
+  font-size: 22px;
+  line-height: 1.8;
+  opacity: 0.9;
+  margin-bottom: 40px;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.feature-item {
+  background: rgba(255,255,255,0.06);
+  padding: 20px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+}
+
+.login-card {
+  background: rgba(255,255,255,0.08);
+  padding: 50px;
+  border-radius: 30px;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.35);
+}
+
+.login-card h2 {
+  font-size: 58px;
+  margin-bottom: 12px;
+}
+
+.login-card p {
+  opacity: 0.75;
+  margin-bottom: 30px;
+  font-size: 20px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.9);
+  font-size: 16px;
+}
+
+.login-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.login-buttons button {
+  flex: 1;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard-page {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.hero-banner {
+  padding: 50px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  margin-bottom: 35px;
+}
+
+.hero-banner h2 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.hero-banner p {
+  font-size: 20px;
+  opacity: 0.85;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.08);
+  padding: 30px;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.stat-card h3 {
+  font-size: 42px;
+  color: #22d3ee;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  padding: 32px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px rgba(0,255,255,0.15);
+}
+
+.feature-card h3 {
+  margin-bottom: 14px;
+  font-size: 26px;
+}
+
+.logout-btn {
+  margin-top: 40px;
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+/* ================= RESUME ANALYZER ================= */
+.resume-page {
+  max-width: 1450px;
+  margin: auto;
+}
+
+.resume-header {
+  margin: 20px 0 35px;
+}
+
+.resume-header h1 {
+  font-size: 64px;
+  margin-bottom: 12px;
+}
+
+.resume-header p {
+  font-size: 24px;
+  opacity: 0.85;
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.resume-input-card,
+.resume-report-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 28px;
+  padding: 32px;
+  backdrop-filter: blur(20px);
+  min-height: 650px;
+}
+
+.resume-input-card h3,
+.resume-report-card h3 {
+  font-size: 38px;
+  margin-bottom: 25px;
+}
+
+.resume-input-card textarea {
+  width: 100%;
+  min-height: 350px;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  color: white;
+  font-size: 16px;
+  resize: none;
+  outline: none;
+  margin-bottom: 24px;
+}
+
+.resume-input-card textarea::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.divider {
+  text-align: center;
+  margin: 25px 0;
+  opacity: 0.7;
+  font-size: 20px;
+}
+
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.upload-box input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: white;
+}
+
+.empty-report {
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.resume-report-card pre {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1100px) {
+  .login-page,
+  .resume-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .login-left h2 {
+    font-size: 48px;
+  }
+
+  .resume-header h1 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 900px) {
+  .stats-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* INTERVIEW BOT */
+.interview-page {
+  max-width: 1300px;
+  margin: auto;
+}
+
+.interview-header {
+  margin: 25px 0 30px;
+}
+
+.interview-header h1 {
+  font-size: 64px;
+  margin-bottom: 10px;
+}
+
+.interview-header p {
+  font-size: 22px;
+  opacity: 0.8;
+}
+
+.progress-card {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.15);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  margin-bottom: 25px;
+}
+
+.question-main-card,
+.answer-card,
+.interview-report-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+  padding: 32px;
+  margin-bottom: 25px;
+}
+
+.question-main-card h2 {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.speak-btn {
+  background: linear-gradient(90deg, #7c3aed, #06b6d4);
+}
+
+.answer-card h3,
+.interview-report-card h3 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.answer-card textarea {
+  width: 100%;
+  min-height: 280px;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  color: white;
+  font-size: 16px;
+  resize: none;
+  outline: none;
+  margin-bottom: 20px;
+}
+
+.answer-card textarea::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.interview-report-card pre {
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+
+/* SKILL GAP ANALYZER */
+.skill-page {
+  max-width: 1450px;
+  margin: auto;
+}
+
+.skill-header {
+  margin: 25px 0 35px;
+}
+
+.skill-header h1 {
+  font-size: 64px;
+  margin-bottom: 12px;
+}
+
+.skill-header p {
+  font-size: 22px;
+  opacity: 0.85;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.skill-input-card,
+.skill-report-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 28px;
+  padding: 32px;
+  backdrop-filter: blur(20px);
+  min-height: 650px;
+}
+
+.skill-input-card h3,
+.skill-report-card h3 {
+  font-size: 36px;
+  margin-bottom: 25px;
+}
+
+.skill-input-card input,
+.skill-input-card textarea {
+  width: 100%;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  color: white;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 20px;
+}
+
+.skill-input-card textarea {
+  min-height: 320px;
+  resize: none;
+}
+
+.skill-input-card input::placeholder,
+.skill-input-card textarea::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.empty-skill-report {
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.skill-report-card pre {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+@media (max-width: 1100px) {
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-header h1 {
+    font-size: 42px;
+  }
+}
+
+css
+/* ANALYTICS */
+.analytics-page {
+  max-width: 1450px;
+  margin: auto;
+}
+
+.analytics-header {
+  margin: 25px 0 35px;
+}
+
+.analytics-header h1 {
+  font-size: 62px;
+  margin-bottom: 12px;
+}
+
+.analytics-header p {
+  font-size: 22px;
+  opacity: 0.8;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 35px;
+}
+
+.analytics-card {
+  position: relative;
+  overflow: hidden;
+  padding: 35px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  transition: 0.35s;
+}
+
+.analytics-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 35px rgba(34,211,238,0.18);
+}
+
+.analytics-card::before {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  right: -40px;
+  top: -40px;
+  border-radius: 50%;
+  background: rgba(34,211,238,0.12);
+  filter: blur(40px);
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+}
+
+.analytics-card h3 {
+  font-size: 42px;
+  color: #22d3ee;
+  margin-bottom: 10px;
+}
+
+.analytics-card p {
+  opacity: 0.8;
+  font-size: 17px;
+}
+
+.chart-box {
+  margin-bottom: 35px;
+  padding: 32px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+}
+
+.chart-box h3 {
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 1100px) {
+  .analytics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .analytics-header h1 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 700px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* REPORTS PAGE */
+
+.reports-page {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.reports-header {
+  margin: 30px 0;
+}
+
+.reports-header h1 {
+  font-size: 54px;
+  margin-bottom: 10px;
+}
+
+.reports-header p {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+.reports-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.reports-stat-card {
+  padding: 30px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(18px);
+  text-align: center;
+}
+
+.reports-stat-card h2 {
+  font-size: 42px;
+  color: #22d3ee;
+  margin-bottom: 10px;
+}
+
+.reports-section {
+  margin-bottom: 40px;
+  padding: 30px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+}
+
+.reports-section h2 {
+  margin-bottom: 20px;
+  font-size: 30px;
+}
+
+.report-card {
+  padding: 24px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 20px;
+}
+
+.report-content h4 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.report-content p {
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+.report-scroll {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(0,0,0,0.25);
+}
+
+.report-scroll pre {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.delete-btn {
+  margin-top: 20px;
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+.delete-btn:hover {
+  box-shadow: 0 0 25px rgba(239,68,68,0.35);
+}
+
+@media (max-width: 900px) {
+  .reports-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-header h1 {
+    font-size: 38px;
+  }
+}
